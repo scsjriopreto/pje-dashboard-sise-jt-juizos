@@ -132,10 +132,17 @@ def le_cronograma(dados: bytes) -> dict[str, list[Afastamento]]:
 
     ci, cf, cj, ct, cq = col("DATA INICIAL"), col("DATA FINAL"), col("JUIZ"), col("TIPO"), col("QUEM ASSINA")
     por_juiz: dict[str, list[Afastamento]] = {}
+    deslocadas: list[int] = []
     for n, row in enumerate(linhas, start=2):
-        if not row or not row[cj]:
+        if not row or not any(row[:6]):
             continue
-        ini, fim = para_data(row[ci]), para_data(row[cf])
+        juiz, ini, fim = row[cj], para_data(row[ci]), para_data(row[cf])
+        # tolera linha colada com colunas deslocadas: Juiz | Data Inicial | Data Final
+        if not ini and isinstance(row[ci], str) and para_data(row[cf]) and para_data(row[cj]):
+            juiz, ini, fim = row[ci], para_data(row[cf]), para_data(row[cj])
+            deslocadas.append(n)
+        if not juiz:
+            continue
         if not ini or not fim:
             avisos.append(f"Linha {n} ignorada: datas inválidas ({row[ci]!r}, {row[cf]!r}).")
             continue
@@ -143,7 +150,10 @@ def le_cronograma(dados: bytes) -> dict[str, list[Afastamento]]:
             avisos.append(f"Linha {n} ignorada: data final antes da inicial.")
             continue
         q = str(row[cq]).strip() if row[cq] else None
-        por_juiz.setdefault(normaliza(row[cj]), []).append(Afastamento(ini, fim, str(row[ct] or ""), q))
+        por_juiz.setdefault(normaliza(juiz), []).append(Afastamento(ini, fim, str(row[ct] or ""), q))
+    if deslocadas:
+        avisos.append(f"{len(deslocadas)} linha(s) com colunas fora de ordem (Juiz antes das datas), "
+                      f"interpretadas mesmo assim: linhas {deslocadas[0]} a {deslocadas[-1]}. Convém corrigir na planilha.")
     return por_juiz
 
 
