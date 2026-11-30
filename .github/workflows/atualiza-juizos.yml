@@ -3,7 +3,7 @@ name: Atualiza juizos pelo cronograma
 on:
   schedule:
     # dias úteis, de hora em hora das 08:07 às 18:07 (horário de Brasília = UTC-3)
-    - cron: "7 11-21 * * 1-5"
+    - cron: "9 11-21 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
