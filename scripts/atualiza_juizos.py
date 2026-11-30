@@ -176,7 +176,8 @@ def periodos_do_juiz(afs: list[Afastamento], cal: Calendario) -> list[Periodo]:
             p = res[-1]
             p.retorno = max(p.retorno, retorno)
             ult = p.trechos[-1]
-            if ult[0] == r and a.ini <= ult[2] + timedelta(days=1):
+            # mesmo tipo e sem dia útil entre os trechos -> um trecho só
+            if ult[0] == r and a.ini <= cal.util_posterior(ult[2]):
                 ult[2] = max(ult[2], a.fim)
             else:
                 p.trechos.append([r, a.ini, a.fim])
