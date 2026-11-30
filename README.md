@@ -10,7 +10,7 @@ a partir do [cronograma de afastamentos](https://docs.google.com/spreadsheets/d/
 - **Retorno:** às **8h do primeiro dia útil posterior** à data final.
 - Afastamentos encadeados (ex.: compensação seguida de férias) viram um só período.
 
-O GitHub Actions (`.github/workflows/atualiza-juizos.yml`) roda de hora em hora nos dias úteis, das 8h05 às 18h05,
+O GitHub Actions (`.github/workflows/atualiza-juizos.yml`) roda de hora em hora nos dias úteis, das 8h07 às 18h07,
 baixa a planilha, recalcula e faz commit só se algo mudou. Para rodar na hora: aba **Actions → Atualiza juizos pelo
 cronograma → Run workflow**.
 
